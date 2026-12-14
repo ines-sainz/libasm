@@ -5,16 +5,16 @@ ft_list_size:
 
     xor rax, rax
 
-    loop:
-        cmp rdi, 0
-        je return
+    .loop:
+        test rdi, rdi # cmp rdi, 0
+        je .return
 
         mov rdi, [rdi + 8]
         inc rax
 
-        jmp loop
+        jmp .loop
 
-return:
+.return:
     ret
 
 .section .note.GNU-stack,"",@progbits
