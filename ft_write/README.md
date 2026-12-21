@@ -24,7 +24,7 @@ ft_write:
     neg rax                 # Convierte el error negativo en positivo
     push rax                # Guardamos el código de error en la pila alineando la pila a 16 bytes
     
-    call __errno_location   # Obtiene la dirección de memoria de 'errno', la deja en rax
+    call __errno_location   # Obtiene la dirección de memoria de errno, la deja en rax
     
     pop rdi                 # Recuperamos el código de error de la pila a rdi
     mov [rax], rdi          # Guardamos el código de error en la dirección de 'errno' (*errno = rdi)

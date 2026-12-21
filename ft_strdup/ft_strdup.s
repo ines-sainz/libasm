@@ -19,7 +19,7 @@ ft_strdup:
 	call malloc
 
 	test rax, rax
-	jz error
+	je .error
 
 	mov rdi, rax
 	mov rsi, rbx
@@ -29,9 +29,9 @@ ft_strdup:
 	ret
 
 error:
-	mov rdi, 12
 	call __errno_location
-	mov [rax], rdi # mov dword ptr [rax], edi (12 es un int, mueves solo 4 bytes en vez de 8)
+	mov dword ptr [rax], 12
+
 	xor eax, eax # (eax = últimos 32 bits de rax) los pone a 0 y la CPU pone el resto (más rápido y habitual en compiladores)
 
 	pop rbx # el push rbx al entrar deja el rsp alineado a 16 bytes antes de cada call (asumiendo entrada alineada según la ABI System V AMD64).
