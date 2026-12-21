@@ -34,7 +34,7 @@ ft_strlen:
 
 ## Otras Implementaciones
 
-### 1. Enfoque por Índice (Variable `i` en rcx)
+### 1. Con Índice (Variable `i` en rcx)
 
 ```assembly
 ft_strlen:
@@ -53,7 +53,7 @@ ft_strlen:
 * **Pros:** Intuitivo y directo si se viene de C.
 * **Contras:** La CPU tiene que calcular la dirección de memoria en cada iteración sumando la base (`rdi`) más el índice (`rcx`).
 
-### 2. Enfoque con Contador + Puntero
+### 2. Con Contador + Puntero
 
 ```assembly
 ft_strlen:

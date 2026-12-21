@@ -1,7 +1,7 @@
 # Entrada: rdi contiene el file descriptor en el que se va a escribir (int)
 # Entrada: rsi contiene la cadena que se va a escribir (const void*)
 # Entrada: rdx contiene la cantidad de bytes que se van a escribir (size_t)
-# Salida:  rax contiene el número de bytes escritos o un número negativo si falla (int)
+# Salida:  rax contiene el número de bytes escritos o un número negativo si falla (int), guardando el código en errno
 
 .intel_syntax noprefix
 .global ft_write
