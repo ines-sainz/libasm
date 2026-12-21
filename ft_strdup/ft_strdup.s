@@ -32,9 +32,9 @@ error:
 	call __errno_location
 	mov dword ptr [rax], 12
 
-	xor eax, eax # (eax = últimos 32 bits de rax) los pone a 0 y la CPU pone el resto (más rápido y habitual en compiladores)
+	xor eax, eax
 
-	pop rbx # el push rbx al entrar deja el rsp alineado a 16 bytes antes de cada call (asumiendo entrada alineada según la ABI System V AMD64).
+	pop rbx
 	ret
 
 .section .note.GNU-stack,"",@progbits
